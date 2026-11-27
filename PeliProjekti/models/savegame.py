@@ -80,6 +80,7 @@ class Save:
             print(f"Tallennus epäonnistui: {e}")
             return False
 
+    @staticmethod
     def lataa_peli() -> Player | None:
         """Lataa tallennetun pelin tilan tiedostosta ja palauttaa Player-olion."""
         if not os.path.exists(TALLENNUS_POLKU):
@@ -123,10 +124,11 @@ class Save:
                 )
 
             return pelaaja
-        except (ValueError, IndexError, OSError) as e:
+        except (ValueError, KeyError, OSError) as e:
             print(f"Virhe tallennuksen latauksessa: {e}")
             return None
 
+    @staticmethod
     def poista_tallennus_pelin_paattyessa():
         """Poistaa savegame-tiedoston, jotta voitettu peli ei jatku vanhasta tilasta."""
         if os.path.exists(TALLENNUS_POLKU):
