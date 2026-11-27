@@ -10,7 +10,7 @@ DATA_KANSIO = os.path.join(SKRIPTIN_KANSIO, "data")
 
 INTRO_POLKU = os.path.join(DATA_KANSIO, "intro.txt")
 OHJEET_POLKU = os.path.join(DATA_KANSIO, "instructions.txt")
-TALLENNUS_POLKU = os.path.join(DATA_KANSIO, "savegame.txt")
+TALLENNUS_POLKU = os.path.join(DATA_KANSIO, "savegame.json")
 
 
 LÖYDÖT = [
