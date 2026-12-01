@@ -7,7 +7,7 @@ from models.player import Player
 from models.savegame import Save, TALLENNUS_POLKU
 
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="sivusto")
 
 LÖYDÖT = [
     {
