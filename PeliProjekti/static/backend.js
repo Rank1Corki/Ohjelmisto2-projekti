@@ -1,8 +1,68 @@
+const startForm = document.getElementById("start-form");
+const nameInput = document.getElementById("player-name");
+const ageInput = document.getElementById("player-age");
+const loadBtn = document.getElementById("btn-load-game");
+const startError = document.getElementById("start-error");
+const viewStart = document.getElementById("view-start");
+const gameScreen = document.getElementById("game-screen");
+
+startForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    startError.textContent = "";
+
+    const name = nameInput.value.trim();
+    const age = parseInt(ageInput.value, 10);
+
+    try {
+        const response = await fetch("/api/start", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, age })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            startError.textContent = data.error || "Epäonnistui.";
+            return;
+        }
+
+        viewStart.style.display = "none";
+        gameScreen.style.display = "block";
+        updateUI(data);
+
+    } catch (err) {
+        startError.textContent = "Yhteysvirhe.";
+        console.error(err);
+    }
+});
+
+loadBtn.addEventListener("click", async () => {
+    startError.textContent = "";
+
+    try {
+        const response = await fetch("/api/load", { method: "POST" });
+        const data = await response.json();
+
+        if (!response.ok) {
+            startError.textContent = data.error || "Tallennusta ei löytynyt.";
+            return;
+        }
+
+        viewStart.style.display = "none";
+        gameScreen.style.display = "block";
+        updateUI(data);
+
+    } catch (err) {
+        startError.textContent = "Yhteysvirhe palvelimeen.";
+        console.error(err);
+    }
+});
 
 // UI update functio laitetaan jokaisen funktion loppuun joka tarvitsee päivittää pelin tilannetta eli vaikka move collectitem rest/lepää joten kimi muista laittaa ne sinne 
 function updateUI(data) {
     document.getElementById("player-info").textContent = `${data.name} (Ikä: ${data.age})`;
-    document.getElementById("energy").textContent = `Energia: ${data.energia} / 100`;
+    document.getElementById("energy").textContent = `${data.energia} / 100`;
     document.getElementById("coords").textContent = `X: ${data.x} | Y: ${data.y} | Syvyys: ${data.syvyys}`;
 
 
