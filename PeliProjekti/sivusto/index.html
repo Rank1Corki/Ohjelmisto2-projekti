@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kaivosseikkailu – Peli</title>
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
     <!-- Ylävalikko -->
     <header>
-        <img class="logoimg" src="../Sprites/Cave_Clear.png">
+        <img class="logoimg" src="{{ url_for('static', filename='Sprites/Cave_Clear.png') }}">
         <div class="logo">KAIVOSSEIKKAILU</div>
         
         <nav>
@@ -35,8 +35,8 @@
                     <input type="number" id="player-age" name="age" min="12" max="120" value="20" required>
                 </div>
                 <div class="button-row">
-                    <button type="submit" id="btn-new-game" class="btn primary">Uusi peli <img class="lantern" src="../Sprites/Empty_room_V2.png"> </button>
-                    <button type="button" id="btn-load-game" class="btn secondary">Lataa tallennettu peli <img class="lantern" src="../Sprites/Empty_room_V2.png"> </button>
+                    <button type="submit" id="btn-new-game" class="btn primary">Uusi peli <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"> </button>
+                    <button type="button" id="btn-load-game" class="btn secondary">Lataa tallennettu peli <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"> </button>
                 </div>
             </form>
             <p id="start-error" class="error-msg"></p>

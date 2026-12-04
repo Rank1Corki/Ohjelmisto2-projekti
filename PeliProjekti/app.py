@@ -1,13 +1,22 @@
 import os
 import random
-from flask import Flask, render_template, jsonify, request
+from flask import Flask, render_template, jsonify, send_from_directory, request
 from models.item import Item
 from models.room import Room
 from models.player import Player
 from models.savegame import Save, TALLENNUS_POLKU
 
 
-app = Flask(__name__, template_folder="sivusto")
+app = Flask(__name__, template_folder="sivusto", static_folder=None)
+
+@app.route("/static/<path:filename>")
+def static(filename):
+    sivusto_path = os.path.join(app.root_path, "sivusto")
+    if os.path.isfile(os.path.join(sivusto_path, filename)):
+        return send_from_directory(sivusto_path, filename)
+    
+    static_path = os.path.join(app.root_path, "static")
+    return send_from_directory(static_path, filename)
 
 LÖYDÖT = [
     {
@@ -76,6 +85,8 @@ def paivita_koordinaatit(pelaaja: Player, suunta: str) -> None:
         pelaaja.syvyys += 1
     elif suunta == "ylos" and pelaaja.syvyys > 1:
         pelaaja.syvyys -= 1
+
+
 
 
 
