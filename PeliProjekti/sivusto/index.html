@@ -35,8 +35,8 @@
                     <input type="number" id="player-age" name="age" min="12" max="120" value="20" required>
                 </div>
                 <div class="button-row">
-                    <button type="submit" id="btn-new-game" class="btn primary">Uusi peli <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"> </button>
-                    <button type="button" id="btn-load-game" class="btn secondary">Lataa tallennettu peli <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"> </button>
+                    <button type="submit" id="btn-new-game" class="btn-primary">Uusi peli <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"> </button>
+                    <button type="button" id="btn-load-game" class="btn-primary">Lataa tallennettu peli <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"> </button>
                 </div>
             </form>
             <p id="start-error" class="error-msg"></p>
@@ -46,7 +46,7 @@
         <section id="game-screen" style="display: none;">
             
             <!-- Pelaajan tila -->
-            <div class="status-bar card">
+            <div class="status-bar-card">
                 <div><strong>Tutkija:</strong> <span id="player-info">-</span></div>
                 <div><strong>Energia:</strong> <span id="energy">Energia: 100 / 100</span></div>
                 <div><strong>Sijainti:</strong> <span id="coords">X: 0 | Y: 0 | Syvyys: 1</span></div>
@@ -60,9 +60,9 @@
                     <p id="message" class="game-message">Tervetuloa kaivokselle!</p>
 
                     <!-- Toiminnot huoneessa -->
-                    <div class="action-buttons">
-                        <button type="button" id="btn-collect" class="btn primary" style="display: none;">Poimi esine</button>
-                        <button type="button" id="btn-save" class="btn secondary">Tallenna peli</button>
+                    <div class="button-row">
+                        <button type="button" id="btn-collect" class="btn-primary" style="display: none;">Poimi esine <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
+                        <button type="button" id="btn-save" class="btn-primary">Tallenna peli <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
                     </div>
 
                     <!-- Tukikohta-paneeli (näkyy vain aloituspisteessä [0, 0] Syvyys 1) -->
@@ -70,8 +70,8 @@
                         <h3>Tukikohta</h3>
                         <p>Olet maanpinnan tukikohdassa. Voit levätä tai tarkistaa tavoitteiden täyttymisen.</p>
                         <div class="button-row">
-                            <button type="button" id="btn-rest" class="btn primary">Lepää (Energia 100)</button>
-                            <button type="button" id="btn-check-ending" class="btn success">Tarkista lopetusvaatimukset</button>
+                            <button type="button" id="btn-rest" class="btn-primary">Lepää (Energia 100) <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
+                            <button type="button" id="btn-check-ending" class="btn-primary">Tarkista lopetusvaatimukset <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
                         </div>
                     </div>
                 </div>
@@ -79,15 +79,15 @@
                 <!-- Liikkuminen ja louhinta -->
                 <div class="controls-panel card">
                     <h3>Liiku ja louhi</h3>
-                    <div class="compass-grid">
-                        <button type="button" class="dir-btn btn" data-dir="pohjoinen">Pohjoinen</button>
-                        <button type="button" class="dir-btn btn" data-dir="lansi">Länsi</button>
-                        <button type="button" class="dir-btn btn" data-dir="ita">Itä</button>
-                        <button type="button" class="dir-btn btn" data-dir="etela">Etelä</button>
+                    <div class="button-row">
+                        <button type="button" class="btn-primary" data-dir="pohjoinen">Pohjoinen <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
+                        <button type="button" class="btn-primary" data-dir="lansi">Länsi <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
+                        <button type="button" class="btn-primary" data-dir="ita">Itä <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
+                        <button type="button" class="btn-primary" data-dir="etela">Etelä <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
                     </div>
-                    <div class="vertical-controls">
-                        <button type="button" class="dir-btn btn" data-dir="alas">Kaiva alas</button>
-                        <button type="button" class="dir-btn btn" data-dir="ylos">Nouse ylös</button>
+                    <div class="button-row">
+                        <button type="button" class="btn-primary" data-dir="alas">Kaiva alas <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
+                        <button type="button" class="btn-primary" data-dir="ylos">Nouse ylös <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
                     </div>
                 </div>
 
@@ -106,7 +106,7 @@
         <section id="end-screen" class="card" style="display: none;">
             <h1>Tehtävä suoritettu!</h1>
             <p id="end-message" class="victory-text"></p>
-            <button type="button" onclick="location.reload()" class="btn primary">Pelaa uudelleen</button>
+            <button type="button" onclick="location.reload()" class="btn primary">Pelaa uudelleen <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
         </section>
 
         <!-- OHJEET JA KESTÄVÄ KEHITYS (SDG) -->
