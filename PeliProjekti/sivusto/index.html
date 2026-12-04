@@ -3,9 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
 </head>
 <body>
-    
+        <nav>
+            <a href="#view-start" class="active">Etusivu</a>
+    </header>
+
+    <main>
+        <!-- NÄKYMÄ 1: ALOITUSRUUTU -->
+        <section id="view-start" class="card">
+            <h1>Aloita seikkailu</h1>
+            <p class="subtitle">Tutki kaivosta, kerää resursseja ja edistä kestävää kehitystä.</p>
+
+            <form id="start-form">
+                <div class="form-group">
+                    <label for="player-name">Pelaajan nimi:</label>
+                    <input type="text" id="player-name" name="player-name" placeholder="Syötä nimesi (esim. Tutkija)" required>
+                </div>
+                <div class="form-group">
+                    <label for="player-age">Ikä (vähintään 12):</label>
+                    <input type="number" id="player-age" name="age" min="12" max="120" value="20" required>
+                </div>
+                <div class="button-row">
+                    <button type="submit" id="btn-new-game" class="btn primary">Uusi peli</button>
+                    <button type="button" id="btn-load-game" class="btn secondary">Lataa tallennettu peli</button>
+                </div>
+            </form>
+            <p id="start-error" class="error-msg"></p>
+        </section>
+
+        <!-- NÄKYMÄ 2: VARSINAINEN PELINÄKYMÄ -->
+        <section id="game-screen" style="display: none;">
+            
+            <!-- Pelaajan tila -->
+            <div class="status-bar card">
+                <div><strong>Tutkija:</strong> <span id="player-info">-</span></div>
+                <div><strong>Energia:</strong> <span id="energy">Energia: 100 / 100</span></div>
+                <div><strong>Sijainti:</strong> <span id="coords">X: 0 | Y: 0 | Syvyys: 1</span></div>
+            </div>
+
+            <!-- Huone ja kartta -->
+            <div class="game-grid">
+                <div class="room-panel card">
+                    <h2 id="room-name">Kaivoksen alku</h2>
+                    <pre id="map-view" class="ascii-map"></pre>
+                    <p id="message" class="game-message">Tervetuloa kaivokselle!</p>
+
+                    <!-- Toiminnot huoneessa -->
+                    <div class="action-buttons">
+                        <button type="button" id="btn-collect" class="btn primary" style="display: none;">Poimi esine</button>
+                        <button type="button" id="btn-save" class="btn secondary">Tallenna peli</button>
+                    </div>
+
+                    <!-- Tukikohta-paneeli (näkyy vain aloituspisteessä [0, 0] Syvyys 1) -->
+                    <div id="base-camp-panel" class="base-camp card" style="display: none;">
+                        <h3>Tukikohta</h3>
+                        <p>Olet maanpinnan tukikohdassa. Voit levätä tai tarkistaa tavoitteiden täyttymisen.</p>
+                        <div class="button-row">
+                            <button type="button" id="btn-rest" class="btn primary">Lepää (Energia 100)</button>
+                            <button type="button" id="btn-check-ending" class="btn success">Tarkista lopetusvaatimukset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Liikkuminen ja louhinta -->
+                <div class="controls-panel card">
+                    <h3>Liiku ja louhi</h3>
+                    <div class="compass-grid">
+                        <button type="button" class="dir-btn btn" data-dir="pohjoinen">Pohjoinen</button>
+                        <button type="button" class="dir-btn btn" data-dir="lansi">Länsi</button>
+                        <button type="button" class="dir-btn btn" data-dir="ita">Itä</button>
+                        <button type="button" class="dir-btn btn" data-dir="etela">Etelä</button>
+                    </div>
+                    <div class="vertical-controls">
+                        <button type="button" class="dir-btn btn" data-dir="alas">Kaiva alas</button>
+                        <button type="button" class="dir-btn btn" data-dir="ylos">Nouse ylös</button>
+                    </div>
+                </div>
+
+                <!-- Reppu / Inventaario -->
+                <div class="inventory-panel card">
+                    <h3>Reppu</h3>
+                    <p id="total-weight">Paino: 0 kg</p>
+                    <ul id="inventory-list">
+                        <li>Reppu on tyhjä.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- NÄKYMÄ 3: PELIN LOPETUSRUUTU -->
+        <section id="end-screen" class="card" style="display: none;">
+            <h1>Tehtävä suoritettu!</h1>
+            <p id="end-message" class="victory-text"></p>
+            <button type="button" onclick="location.reload()" class="btn primary">Pelaa uudelleen</button>
+        </section>
+
+        <!-- OHJEET JA KESTÄVÄ KEHITYS (SDG) -->
+        <section id="ohjeet-osio" class="card info-section">
+            <h2>Peliohjeet ja tavoitteet</h2>
+            <ul>
+                <li><strong>Liikkuminen:</strong> Liiku valmiissa tunneleissa ilmaiseksi tai louhi uusia suuntia (kuluttaa 10 energiaa).</li>
+                <li><strong>Lepääminen:</strong> Palaa tukikohtaan <code>[0, 0] Syvyys 1</code> palauttaaksesi energiasi täyteen (100).</li>
+                <li><strong>Lopetusvaihtoehdot (valitse yksi):</strong>
+                    <ul>
+                        <li><em>Vihreä energiavalmennus:</em> 1 Litiumsuoni + 1 Rautamalmi</li>
+                        <li><em>Vesistön pelastus:</em> 4 Vanhaa myrkkytynnyriä</li>
+                        <li><em>Maaperätutkimus:</em> 5 Kallionäytettä + 5 Kivimurskaa</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Yhdistetään JavaScript -->
+    <script src="{{ url_for('static', filename='backend.js') }}"></script>
 </body>
 </html>
