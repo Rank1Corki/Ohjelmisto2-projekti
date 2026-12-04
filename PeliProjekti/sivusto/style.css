@@ -1,0 +1,136 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: slategray;
+}
+
+header {
+    position: relative;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background-color: #263238;
+    height: 80px;
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    font-size:x-large;
+    color: antiquewhite;
+    text-shadow: 2px 2px 4px coral;
+}
+
+.logoimg {
+    width: 60px;
+    height: 60px;
+    margin-right: 1%;
+    margin-left: 1%;
+    image-rendering: pixelated;
+}
+
+nav {
+    margin-left: auto;
+    display: flex;
+    gap: 30px;
+    padding-right: 3%;
+    text-shadow: 2px 2px 4px coral;
+    color: antiquewhite;
+    font-size: x-large;
+}
+a:visited {
+    color: antiquewhite;
+}
+a:link {
+    color: antiquewhite;
+}
+
+main {
+    padding-left: 1%;
+}
+
+h1 {
+    display: inline-block;
+    color: antiquewhite;
+    text-shadow: 2px 2px 4px coral;
+    border-bottom: 5px solid #263238;
+    width: auto;
+}
+
+h2 {
+    display: inline-block;
+    color: antiquewhite;
+    text-shadow: 2px 2px 4px coral;
+    border-bottom: 5px solid #263238;
+    width: auto;
+}
+
+p {
+    color: antiquewhite;
+    text-shadow: 2px 2px 3px black;
+    font-size: large;
+}
+
+ol {
+    width: fit-content;
+}
+
+li {
+    color: antiquewhite;
+    text-shadow: 2px 2px 3px black;
+    font-size: large;
+}
+
+form {
+    background-color: #263238;
+    color: antiquewhite;
+    text-shadow: 1px 1px 3px coral;
+    width: fit-content;
+    padding: 1%;
+}
+
+.form-group {
+    margin-bottom: 3%;
+    font-size: large;
+}
+
+.button-row {
+    display: flex;
+    align-items: center;
+    gap: 5%;
+}
+
+button {
+    margin-top: 5%;
+    background-color: #90a4ae;
+    color: antiquewhite;
+    text-shadow: 1px 1px 3px black;
+    padding: 2%;
+    border: 5px solid slategray;
+    border-style: ridge;
+    transition: background-color 0.25s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+button:hover {
+    cursor: pointer;
+    background-color: #D0D8DD;
+    
+}
+.lantern {
+    image-rendering: pixelated;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+button:hover .lantern {
+    opacity: 1;
+}
+
+#player-name {
+    font-size: large;
+}
+
+#player-age {
+    font-size: large;
+}
