@@ -168,3 +168,94 @@ function updateUI(data) {
         document.getElementById("end-message").textContent = data.message;
     }
 }
+// Movement / Collectitem / Rest
+document.querySelectorAll('.dir-btn').forEach(button => {
+    button.addEventListener("click", async () => {
+
+    try {
+        const response = await fetch("/api/move", { 
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ direction: button.dataset.dir }) 
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) 
+        return;
+
+        updateUI(data);
+
+    } catch (err) {
+        console.error("Epäonnistui:", err);
+    }
+    });
+});
+const restBtn = document.getElementById("btn-rest");
+    restBtn.addEventListener("click", async () => {
+
+    try {
+        const response = await fetch("/api/rest", { 
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) 
+        return;
+
+        updateUI(data);
+
+    } catch (err) {
+        console.error("Epäonnistui:", err);
+    }
+});
+const collectBtn = document.getElementById("btn-collect");
+    collectBtn.addEventListener("click", async () => {
+
+    try {
+        const response = await fetch("/api/collect", { 
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) 
+        return;
+
+        updateUI(data);
+
+    } catch (err) {
+        console.error("Epäonnistui:", err);
+    }
+});
+const endBtn = document.getElementById("btn-check-ending");
+    endBtn.addEventListener("click", async () => {
+
+    try {
+        const response = await fetch("/api/check_ending", { 
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) 
+        return;
+
+        updateUI(data);
+
+    } catch (err) {
+        console.error("Epäonnistui:", err);
+    }
+});
