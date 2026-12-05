@@ -193,6 +193,28 @@ document.querySelectorAll('.dir-btn').forEach(button => {
     }
     });
 });
+const collectBtn = document.getElementById("btn-collect");
+    collectBtn.addEventListener("click", async () => {
+
+    try {
+        const response = await fetch("/api/collect", { 
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) 
+        return;
+
+        updateUI(data);
+
+    } catch (err) {
+        console.error("Epäonnistui:", err);
+    }
+});
 const restBtn = document.getElementById("btn-rest");
     restBtn.addEventListener("click", async () => {
 
@@ -215,11 +237,11 @@ const restBtn = document.getElementById("btn-rest");
         console.error("Epäonnistui:", err);
     }
 });
-const collectBtn = document.getElementById("btn-collect");
-    collectBtn.addEventListener("click", async () => {
+const saveBtn = document.getElementById("btn-save");
+    saveBtn.addEventListener("click", async () => {
 
     try {
-        const response = await fetch("/api/collect", { 
+        const response = await fetch("/api/save", { 
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
