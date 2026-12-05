@@ -56,7 +56,8 @@
             <div class="game-grid">
                 <div class="room-panel card">
                     <h2 id="room-name">Kaivoksen alku</h2>
-                    <pre id="map-view" class="ascii-map"></pre>
+                    <div id="map-view" class="sprite-map"></div>
+                    <p id="vertical-exits" class="stairs-info"></p>
                     <p id="message" class="game-message">Tervetuloa kaivokselle!</p>
 
                     <!-- Toiminnot huoneessa -->
@@ -80,14 +81,14 @@
                 <div class="controls-panel card">
                     <h3>Liiku ja louhi</h3>
                     <div class="button-row">
-                        <button type="button" class="btn-primary" data-dir="pohjoinen">Pohjoinen <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
-                        <button type="button" class="btn-primary" data-dir="lansi">Länsi <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
-                        <button type="button" class="btn-primary" data-dir="ita">Itä <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
-                        <button type="button" class="btn-primary" data-dir="etela">Etelä <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
+                        <button type="button" class="btn-primary dir-btn" data-dir="pohjoinen">Pohjoinen <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
+                        <button type="button" class="btn-primary dir-btn" data-dir="lansi">Länsi <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
+                        <button type="button" class="btn-primary dir-btn" data-dir="ita">Itä <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
+                        <button type="button" class="btn-primary dir-btn" data-dir="etela">Etelä <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
                     </div>
                     <div class="button-row">
-                        <button type="button" class="btn-primary" data-dir="alas">Kaiva alas <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
-                        <button type="button" class="btn-primary" data-dir="ylos">Nouse ylös <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
+                        <button type="button" class="btn-primary dir-btn" data-dir="alas">Kaiva alas <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
+                        <button type="button" class="btn-primary dir-btn" data-dir="ylos">Nouse ylös <img class="lantern" src="{{ url_for('static', filename='Sprites/Empty_room_V2.png') }}"></button>
                     </div>
                 </div>
 

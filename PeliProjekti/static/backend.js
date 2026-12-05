@@ -107,6 +107,61 @@ function updateUI(data) {
         });
     }
 
+    const mapView = document.getElementById("map-view");
+
+    
+    let centerSprite = "Empty_room_V1.png";
+    if (data.is_base_camp) {
+        centerSprite = "Empty_room_V2.png"; 
+    } else if (data.room_item) {
+        centerSprite = "Found_item_V1.png";    
+    }
+
+    let northSprite = "Empty_room_V1.png";     
+    if (data.exits.includes("pohjoinen")) {
+        northSprite = "Empty_room_V1.png";  
+    }
+
+    let southSprite = "Empty_room_V1.png";
+    if (data.exits.includes("etela")) {
+        southSprite = "Empty_room_V1.png";  
+    }
+
+    let westSprite = "Empty_room_V1.png";
+    if (data.exits.includes("lansi")) {
+        westSprite = "Empty_room_V1.png";   
+    }
+
+    let eastSprite = "Empty_room_V1.png";
+    if (data.exits.includes("ita")) {
+        eastSprite = "Empty_room_V1.png";   
+    }
+
+
+    mapView.innerHTML = `
+        <div class="map-tile"></div>
+        <div class="map-tile"><img src="/static/Sprites/${northSprite}" alt="Pohjoinen"></div>
+        <div class="map-tile"></div>
+
+        <div class="map-tile"><img src="/static/Sprites/${westSprite}" alt="Länsi"></div>
+        <div class="map-tile"><img src="/static/Sprites/${centerSprite}" alt="Huone"></div>
+        <div class="map-tile"><img src="/static/Sprites/${eastSprite}" alt="Itä"></div>
+
+        <div class="map-tile"></div>
+        <div class="map-tile"><img src="/static/Sprites/${southSprite}" alt="Etelä"></div>
+        <div class="map-tile"></div>
+    `;
+
+
+    let verticalText = "";
+    if (data.exits.includes("alas")) {
+        verticalText += "[Reitti ALAS] ";
+    }
+    if (data.exits.includes("ylos")) {
+        verticalText += "[Reitti YLÖS]";
+    }
+    document.getElementById("vertical-exits").textContent = verticalText;
+
     if (data.game_over) {
         document.getElementById("game-screen").style.display = "none";
         document.getElementById("end-screen").style.display = "block";
