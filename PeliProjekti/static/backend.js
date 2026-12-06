@@ -114,7 +114,7 @@ function updateUI(data) {
     if (data.is_base_camp) {
         centerSprite = "Cave_Unknown.png"; 
     } else if (data.room_item) {
-        centerSprite = "Found_item_V1.png";    
+        centerSprite = "Found_Item_V1.png";    
     }
 
     let northSprite = "Empty_Room_V1.png";     
