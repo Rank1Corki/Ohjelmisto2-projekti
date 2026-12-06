@@ -110,31 +110,31 @@ function updateUI(data) {
     const mapView = document.getElementById("map-view");
 
     
-    let centerSprite = "Empty_room_V1.png";
+    let centerSprite = "Empty_room_V2.png";
     if (data.is_base_camp) {
-        centerSprite = "Empty_room_V2.png"; 
+        centerSprite = "Cave_Unknown.png"; 
     } else if (data.room_item) {
         centerSprite = "Found_item_V1.png";    
     }
 
     let northSprite = "Empty_room_V1.png";     
     if (data.exits.includes("pohjoinen")) {
-        northSprite = "Empty_room_V1.png";  
+        northSprite = "Cave_Clear.png";  
     }
 
     let southSprite = "Empty_room_V1.png";
     if (data.exits.includes("etela")) {
-        southSprite = "Empty_room_V1.png";  
+        southSprite = "Cave_Clear.png";  
     }
 
     let westSprite = "Empty_room_V1.png";
     if (data.exits.includes("lansi")) {
-        westSprite = "Empty_room_V1.png";   
+        westSprite = "Cave_Clear.png";   
     }
 
     let eastSprite = "Empty_room_V1.png";
     if (data.exits.includes("ita")) {
-        eastSprite = "Empty_room_V1.png";   
+        eastSprite = "Cave_Clear.png";   
     }
 
 
